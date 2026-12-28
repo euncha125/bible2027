@@ -48,6 +48,7 @@ i{font-style:normal}em{font-style:normal;color:var(--on)}button:disabled{opacity
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:10;background:#1f2d1c;color:#fff;padding:12px 20px;border-radius:14px;font-size:18px;width:max-content;max-width:90vw;text-align:center}
 .tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:12px 0}.tabs button{margin:0;padding:6px 0}.kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.kp b{display:block;font-size:28px}.kp span{font-size:14px;color:var(--sub)}.ln{display:flex;justify-content:space-between;align-items:center;gap:8px;text-align:left}.dt{padding:8px 12px;border-left:3px solid var(--on)}.row2{display:grid;grid-template-columns:2fr 1fr;gap:6px}select,.row2 input,#an,#q,#day{font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px;min-height:52px;width:100%}
 [hidden]{display:none!important}@media(prefers-reduced-motion:reduce){.sw{transition:none;scroll-behavior:auto}}
+.pv{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line)}.pv.on{background:var(--line);border-radius:8px}.pv button{width:80px;margin:0;flex:none}
 
 </style>
 </head>
@@ -224,8 +225,10 @@ function admin(){
   +sec("명단 한꺼번에 바꾸기",`<p class="sub">한 줄에 ‘순 이름’ 한 명씩. 저장하면 명단 전체가 바뀝니다.</p><textarea id="ros" rows="8" aria-label="명단">${esc(roster.map(r=>r.join("\t")).join("\n"))}</textarea><button data-a="ros">명단 저장</button>`);
  }
  if(tab=="plan"){
-  const bk=[...new Set(PAGES.map(p=>p.n))];
-  h+=sec("날짜별 진도 변경",`<input type="date" id="day" min="${START}" value="${day}" aria-label="날짜"><p>${label(day)}: <b>${plan[day]||"진도 없음"}</b></p><div class="row2"><select id="bk" aria-label="성경">${bk.map(b=>`<option>${b}</option>`).join("")}</select><input id="cn" type="number" min="1" value="1" aria-label="장"></div><button data-a="ov">이 날짜부터 이 본문으로</button><button data-a="skip">이 날은 특별 본문 (하루씩 미루기)</button><button data-a="unov">이 날짜 변경 취소</button><p class="sub">바꾸면 이후 진도가 이어서 바뀝니다. 이미 읽은 장의 기록은 그대로 남습니다. 마지막 장: ${END}</p>`);
+  const bk=[...new Set(PAGES.map(p=>p.n))],m=(ch.includes(plan[day])?plan[day]:days.filter(d=>d<day).reverse().map(d=>plan[d]).find(x=>ch.includes(x))||ch[0]).match(/(\D+) (\d+)장/),nx=days.filter(d=>d>=day).slice(0,10),cg=Object.keys(ov).sort();
+  h+=sec("날짜별 진도 변경",`<input type="date" id="day" min="${START}" value="${day}" aria-label="날짜"><p>${label(day)}: <b>${plan[day]||"진도 없음"}</b></p><div class="row2"><select id="bk" aria-label="성경">${bk.map(b=>`<option ${b==m[1]?"selected":""}>${b}</option>`).join("")}</select><input id="cn" type="number" min="1" value="${m[2]}" aria-label="장"></div><button data-a="ov">이 날짜부터 이 본문으로</button><button data-a="skip">이 날은 특별 본문 (하루씩 미루기)</button><button data-a="unov">이 날짜 변경 취소</button><p class="sub">바꾸면 이후 진도가 이어서 바뀝니다. 이미 읽은 장의 기록은 그대로 남습니다. 마지막 장: ${END}</p>`)
+  +sec("이 날짜부터 진도",nx.map(d=>`<div class="pv${ov[d]!==undefined?" on":""}"><span>${label(d)}</span><b>${plan[d]}</b></div>`).join("")+`<p class="sub">10일만 보여 드립니다. 전체는 엑셀의 ‘진도표’ 시트에 있습니다.</p>`)
+  +sec(`바꾼 날짜 ${cg.length}개`,cg.length?cg.map(d=>`<div class="pv"><span>${d.slice(0,4)}년 ${label(d)}<br><b>${plan[d]||""}</b></span><button data-a="unov" data-d="${d}">취소</button></div>`).join(""):'<p class="sub">없습니다.</p>');
  }
  if(tab=="data")h+=sec("엑셀 파일 받기",`<p>모든 기록을 엑셀 파일 하나로 받습니다. 필터와 피벗으로 자유롭게 가공할 수 있습니다.</p><button class="rd" data-a="xl">엑셀 내려받기</button><p>${say}</p>`)
   +sec("들어 있는 시트",sheets().map(s=>`<p><b>${s.name}</b> <small>${(s.rows.length-1).toLocaleString()}줄</small><br><span class="sub">${s.rows[0].slice(0,9).map(x=>typeof x=="object"?label(x.d):x).join(", ")}${s.rows[0].length>9?" …":""}</span></p>`).join("")+'<p class="sub">비밀번호는 넣지 않습니다.</p>');
@@ -309,10 +312,12 @@ const A={
  rst:d=>{d=d||$("rn").value;if(!d)return;delete users[d];save("users",users);toast(d+"님 비밀번호를 0000으로 초기화했습니다");admin()},
  del:d=>{if(sure!=d){sure=d;return admin()}roster=roster.filter(r=>r[1]!=d);save("roster2",roster);delete users[d];save("users",users);delete visits[d];save("visits",visits);delete msgs[d];save("msgs",msgs);delete cache[d];try{localStorage.removeItem("read:"+d);localStorage.removeItem("done:"+d)}catch(e){}sel=null;sure="";admin()},
  send:d=>{tpl=$("tpl").value.trim()||tpl;save("tpl",tpl);(d=="*"?away():[d]).forEach(n=>{msgs[n]=tpl.replaceAll("{이름}",n);delete seen[n]});save("msgs",msgs);save("seen",seen);admin()},
- ov:()=>{const i=idx.get($("bk").value+" "+$("cn").value+"장");if(i===undefined)return toast("없는 장입니다");if(!wd(day))return toast("평일을 골라 주세요");ov[day]=i;re()},skip:()=>{if(wd(day)){ov[day]="s";re()}},unov:()=>{delete ov[day];re()},
+ ov:()=>{const i=idx.get($("bk").value+" "+$("cn").value+"장");if(i===undefined)return toast("없는 장입니다");if(!wd(day))return toast("평일을 골라 주세요");after();ov[day]=i;re()},skip:()=>{if(!wd(day))return toast("평일을 골라 주세요");after();ov[day]="s";re()},unov:d=>{delete ov[d||day];re()},
  ros:()=>{const s=new Set();roster=$("ros").value.split("\n").map(l=>l.trim().split(/[\t, ]+/)).filter(r=>r.length>1).map(([g,...n])=>{let x=n.join(" ");if(s.has(x))x+="("+g+")";s.add(x);return[g,x]});save("roster2",roster);toast("명단을 저장했습니다");admin()},
  xl:download
 };
+/* 앞 날짜를 바꾸면 그 뒤에 따로 정해 둔 본문은 지워서 끝까지 이어지게 한다 (특별 본문 날은 유지) */
+const after=()=>{for(const d in ov)if(d>day&&typeof ov[d]=="number")delete ov[d]};
 const re=()=>{save("ov",ov);build();toast("진도를 바꿨습니다");admin()};
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)A[b.dataset.a](b.dataset.d)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"&&pop)A.x();if(e.target.id=="sw"&&(e.key=="ArrowRight"||e.key=="ArrowLeft")){e.preventDefault();goPage(page+(e.key=="ArrowRight"?1:-1),true)}});
