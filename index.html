@@ -3,8 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>통독앱 미리보기</title>
-<meta name="claude:search" content="교회 성경통독 앱의 미리보기. 가상 이름으로 로그인해 월 달력과 진도표에서 읽은 장을 체크하고, 달력에서 날짜를 눌러 그날의 설교·성경 듣기·큐티를 보고, 관리자 화면에서 메뉴를 켜고 끄며 자료를 올리고 지워 볼 수 있습니다.">
+<title>매일 성경통독</title>
 <meta name="robots" content="noindex">
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
@@ -58,7 +57,7 @@ i{font-style:normal}em{font-style:normal;color:var(--on)}button:disabled{opacity
 .rt{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line)}.rt button{width:auto;margin:0;padding:6px 18px;font-size:22px;font-weight:bold;background:var(--on);color:var(--onink);border-color:var(--on);flex:none}.rt b{font-size:20px;min-width:0}
 .rf{position:relative;flex:1;min-height:0;background:#fff}.rf p{position:absolute;inset:40% 0 auto;margin:0;text-align:center;color:#555}.rf iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .rb{padding:8px 12px 2px;border-top:1px solid var(--line)}.rb .rd{min-height:60px;font-size:24px;margin:0}.rb a{padding:6px}#toast{z-index:30}
-.chg{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 16px;margin-bottom:12px}.chg summary{font-weight:bold}.chg p{margin:8px 0 0}.chg ul{margin:4px 0 8px;padding-left:20px}#gate[hidden]~.chg{display:none}.dp{margin-top:12px;text-align:center}.dp p{margin:0}.dp h1{margin:2px 0 10px}body.big .dp h1{font-size:38px}.sw1 span{display:flex;align-items:center;gap:10px}.sw1 .art{width:40px;height:40px}
+.dp{margin-top:12px;text-align:center}.dp p{margin:0}.dp h1{margin:2px 0 10px}body.big .dp h1{font-size:38px}.sw1 span{display:flex;align-items:center;gap:10px}.sw1 .art{width:40px;height:40px}
 .lnk{display:grid;place-items:center;min-height:60px;margin-top:10px;border:2px solid var(--on);border-radius:14px;color:inherit;text-decoration:none;text-align:center;padding:8px}
 .none{margin:10px 0 0;padding:14px;border:1px dashed var(--line);border-radius:12px;color:var(--sub);text-align:center}
 .it+.it{border-top:1px solid var(--line);margin-top:20px;padding-top:16px}.it iframe{display:block;width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:10px}.it audio,.it video,.it img{display:block;width:100%;margin-top:10px;border-radius:12px}.bd{white-space:pre-line;overflow-wrap:anywhere;line-height:1.8;margin:8px 0}
@@ -69,18 +68,15 @@ i{font-style:normal}em{font-style:normal;color:var(--on)}button:disabled{opacity
 <body>
 <main>
 <h1><img alt="서울신광교회 로고" style="height:1.3em;vertical-align:middle;margin-right:8px" src="data:image/png;base64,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">서울신광교회</h1>
-<div class="sub"><b id="ver">버전 7</b><br>미리보기입니다. 이름과 기록은 가상이고, 바꾼 내용은 창을 닫으면 사라집니다.<br>성도: 믿음순 → 홍길동 → 0000 → 새 비밀번호 정하기<br>관리자 비밀번호: 아무 글자나</div>
+<div class="sub">성경통독 진도 확인</div>
 <section id="gate"></section>
 <div id="app" hidden><div id="view"></div></div>
-<details class="chg" open><summary>이번에 바뀐 점 (2026년 12월 30일)</summary>
-<p><b>성도 화면</b></p><ul><li>달력에서 날짜를 누르면 그날의 페이지가 열립니다.</li><li>성경 본문 읽기: 공동체성경읽기의 개역개정 그날 장으로 연결됩니다.</li><li>성경 본문이 앱 안에서 열리고, 돌아가기를 누르면 보던 날짜로 돌아옵니다.</li><li>실수로 닫아도 같은 날 다시 열면 보던 날짜가 나옵니다.</li><li>성경 듣기: 그날 장의 드라마바이블 영상이 자동으로 나옵니다.</li><li>설교 듣기와 오늘의 큐티를 날짜별로 볼 수 있습니다.</li><li>오늘 날짜는 빨간 테두리로 표시됩니다.</li><li>한 번 로그인하면 다음부터 자동으로 들어갑니다.</li><li>처음 로그인할 때 0000을 새 비밀번호로 바꿉니다.</li></ul>
-<p><b>관리자 화면</b></p><ul><li>자료 탭에서 설교, 성경 듣기, 큐티를 올리고 지우며 메뉴를 켜고 끕니다.</li><li>고난주간, 특새, 성탄절 본문을 직접 정합니다.</li><li>진도를 바꾸면 성경 본문, 듣기 영상, 올려 둔 자료도 함께 옮겨집니다.</li><li>중간에 들어온 분은 편입일부터 진도를 계산합니다.</li></ul></details>
 </main>
 <div id="pop"></div><div id="toast" role="status" hidden></div>
 <script>
 /* ▼▼ Supabase의 Project URL과 Publishable(anon) key 두 줄만 채우면 됩니다. secret 키는 절대 넣지 마세요. ▼▼ */
-const SB_URL="preview";
-const SB_KEY="preview";
+const SB_URL="https://nudztjtqoaetlpzpbkva.supabase.co";
+const SB_KEY="sb_publishable_Bt5UniIta75K9I6w_IZolQ_NXtY0tFd";
 const START="2027-01-04";
 const books="창세기50 출애굽기40 레위기27 민수기36 신명기34 여호수아24 사사기21 룻기4 사무엘상31 사무엘하24 열왕기상22 열왕기하25 역대상29 역대하36 에스라10 느헤미야13 에스더10 욥기42 시편150 잠언31 전도서12 아가8 이사야66 예레미야52 예레미야애가5 에스겔48 다니엘12 호세아14 요엘3 아모스9 오바댜1 요나4 미가7 나훔3 하박국3 스바냐3 학개2 스가랴14 말라기4 마태복음28 마가복음16 누가복음24 요한복음21 사도행전28 로마서16 고린도전서16 고린도후서13 갈라디아서6 에베소서6 빌립보서4 골로새서4 데살로니가전서5 데살로니가후서3 디모데전서6 디모데후서4 디도서3 빌레몬서1 히브리서13 야고보서5 베드로전서5 베드로후서3 요한일서5 요한이서1 요한삼서1 유다서1 요한계시록22";
 const ch=books.split(" ").flatMap(s=>{const[,n,c]=s.match(/(\D+)(\d+)/);return Array.from({length:+c},(_,i)=>`${n} ${i+1}장`)});
@@ -119,7 +115,7 @@ const key=d=>!plan[d]?null:sp.has(d)?"S"+d:String(idx.get(plan[d]));
 let J={};const jd=n=>J[n]&&J[n]>START?J[n]:START;   // 편입일: 이날부터 진도를 계산
 let cache={},token=null,S={count:0,rank:[]};
 const R=n=>cache[n]||(cache[n]={});
-const nowDate=()=>{return"2027-01-13";const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
+const nowDate=()=>{const t=new Date();return new Date(t-t.getTimezoneOffset()*6e4).toISOString().slice(0,10)};
 let now=nowDate();
 const ref=()=>{const p=days.filter(d=>d<=now);return p[p.length-1]||START};
 
@@ -127,46 +123,11 @@ let roster=[],visits={},msgs={},seen={};
 let tpl="{이름}님, 평안하신가요? 오늘 말씀 한 장 함께 읽어요.";
 let user=null,lg=null,nm=null,pw="",say="",year=2027,month=1,pop=null,tab="now",day=START,sel=null,q="",sure="",rg="",ag="";
 const groupOf=n=>(roster.find(r=>r[1]==n)||["미지정"])[0];
+const kid=g=>/부$/.test(g||"");   // 이름 목록을 숨기는 부서
 const groups=()=>[...new Set(roster.map(r=>r[0]))];
 
-const LIST=`생수순:이○○1 이○○2 허○○3 박○○4 이○○5 박○○6 김○○7 이○○8
-만나순:강○○9 김○○10 이○○11 장○○12 최○○13 장○○14 오○○15 임○○16 윤○○17 김○○18
-기쁨순:윤○○19 차○○20 김○○21 이○○22 박○○23 양○○24 김○○25
-벧엘순:윤○○26 박○○27 황○○28 김○○29 나○○30
-바울순:손○○31 권○○32 양○○33 황○○34
-하나순:안○○35 이○○36 오○○37 정○○38 김○○39
-사라순:이○○40 최○○41 강○○42 안○○43 강○○44 이○○45
-안다미로순:윤○○46 강○○47 김○○48 권○○49 이○○50 김○○51 양○○52 양○○53 김○○54
-푸른열매순:강○○55 고○○56 박○○57 유○○58 김○○59 이○○60 임○○61
-한울타리순:이○○62 조○○63 서○○64 조○○65 김○○66 김○○67 김○○68 김○○69
-화평순:이○○70 김○○71 김○○72 장○○73 송○○74 이○○75
-믿음순:홍길동 차○○77 권○○78 양○○79
-베드로순:김○○80 이○○81 정○○82 이○○83 김○○84 성○○85 박○○86 김○○87 박○○88
-바나바순:구○○89 신○○90 이○○91 양○○92 배○○93 황○○94 오○○95 김○○96
-야고보순:차○○97 유○○98 김○○99 장○○100 김○○101 현○○102 정○○103 주○○104 나○○105
-안드레순:박○○106 원○○107 이○○108 김○○109 한○○110 강○○111 고○○112 김○○113 이○○114 김○○115 전○○116 최○○117 김○○118 최○○119 이○○120 손○○121`;
-const BLOB={};
-const MOCK=(()=>{
- let ros=LIST.split("\n").flatMap(l=>{const[g,n]=l.split(":");return n.split(" ").map(x=>[g,x])}),O={},who=null,last=null,T=null,id=9;
- const jo={},rd={},vs={},ms={},sn={},T0="2027-01-13",menus={sermon:true,bible:true,qt:true},gi=g=>[...new Set(ros.map(r=>r[0]))].indexOf(g);
- const dd=["2027-01-04","2027-01-05","2027-01-06","2027-01-07","2027-01-08","2027-01-11","2027-01-12","2027-01-13"];
- ros.forEach(([g,n],k)=>{const r=rd[n]={};if(n=="홍길동")[0,1,2,3,5].forEach(i=>r[i]=dd[i]);else if(k%13)for(let i=0;i<8;i++)if((k*7+i*5)%(gi(g)%5+3))r[i]=dd[Math.min(7,i+(k+i)%5%2)];vs[n]=k%13?dd.filter((_,i)=>(k+i)%4):[]});
- let C=[...dd.map((d,i)=>({id:50+i,kind:"sermon",d,k:String(i),title:`(예시) 창세기 ${i+1}장 설교`,link:"https://www.youtube.com/",file:null})),
- ...dd.slice(3).map((d,i)=>({id:30+i,kind:"qt",d,k:String(i+3),title:`(예시) 창세기 ${i+4}장 묵상`,body:"이곳에 오늘의 큐티 글이 나옵니다.\n\n관리자가 올린 글이 줄바꿈까지 그대로 보입니다.\n\n오늘의 적용: 말씀 한 구절을 마음에 담고 하루를 시작해 봅시다."}))];id=100;
- const act=n=>ros.some(r=>r[1]==n);
- return{run(fn,a){if((a.p_token||"").startsWith("p:"))who=a.p_token.slice(2);return this[fn]?this[fn](a):null},boot:()=>({roster:ros,ov:O}),login:a=>a.p_pin==(sn["pin"+a.p_name]||"0000")?(who=last=a.p_name,{token:"p:"+who}):{error:"wrong"},admin_login:()=>({token:"a"}),
- me:a=>{const m={};ros.forEach(([g,n])=>{const x=m[g]=m[g]||{g,due:0,c:0};a.p_month.forEach((k,i)=>{if(a.p_days[i]<(jo[n]||""))return;x.due++;if(rd[n]&&rd[n][k])x.c++})});return{name:who,must:last==who&&!sn["pin"+who],reads:rd[who]=rd[who]||{},msg:ms[who],seen:!!sn[who],ov:O,count:ros.filter(([,n])=>rd[n]&&rd[n][a.p_today]).length,rank:Object.values(m)}},
- set_read:a=>{if(a.p_on)return rd[who][a.p_key]=T0;delete rd[who][a.p_key]},set_pin:a=>{sn["pin"+who]=a.p_pin},see_letter:()=>{sn[who]=1},
- admin_all:()=>({roster:ros,ov:O,reads:rd,visits:vs,msgs:ms,tpl:T,joined:jo}),admin_joined:a=>{jo[a.p_name]=a.p_joined},admin_add:a=>{let i=-1;ros.forEach((r,k)=>{if(r[0]==a.p_grp)i=k});ros.splice(i+1,0,[a.p_grp,a.p_name]);jo[a.p_name]=a.p_joined},admin_del:a=>{ros=ros.filter(r=>r[1]!=a.p_name)},
- admin_rename:a=>{if(a.p_old!=a.p_name&&act(a.p_name))return"dup";ros=ros.map(r=>r[1]==a.p_old?[a.p_grp,a.p_name]:r);if(a.p_old!=a.p_name){rd[a.p_name]=rd[a.p_old]||{};vs[a.p_name]=vs[a.p_old]||[];jo[a.p_name]=jo[a.p_old]}return"ok"},admin_replace:a=>{ros=a.p_rows},admin_reset_pin:a=>{delete sn["pin"+a.p_name]},
- admin_letter:a=>{T=a.p_tpl;a.p_names.forEach(n=>{ms[n]=T.replaceAll("{이름}",n);delete sn[n]})},admin_set_ov:a=>{O=a.p_ov;let n=0;C.forEach(c=>{const x=a.p_dates[c.k];if(c.k&&c.d>=T0&&x>=T0&&x!=c.d){c.d=x;n++}});return n},
- menu_info:()=>Object.fromEntries(Object.keys(menus).filter(k=>menus[k]).map(k=>[k,[...new Set(C.filter(c=>c.kind==k&&c.d<=T0).map(c=>c.d))]])),content_day:a=>C.filter(c=>c.kind==a.p_kind&&c.d==a.p_d),
- admin_contents:a=>({menus,items:C.filter(c=>c.kind==a.p_kind&&c.d.startsWith(a.p_month)).sort((x,y)=>x.d<y.d?1:-1),trash:[]}),admin_menu:a=>{menus[a.p_kind]=a.p_on},admin_upload:a=>"f"+(++id)+"."+a.p_ext,
- admin_content_save:a=>{const o={id:a.p_id||++id,kind:a.p_kind,d:a.p_d,k:a.p_k,title:a.p_title,link:a.p_link,body:a.p_body,file:a.p_file,file_name:a.p_file_name};C=C.filter(c=>c.id!=a.p_id).concat(o)},admin_content_del:a=>{C=C.filter(c=>c.id!=a.p_id)}};
-})();
 /* ---------- 서버 ---------- */
-async function rpc(fn,args={}){return structuredClone(MOCK.run(fn,args)??null)}
-async function rpc0(fn,args={}){
+async function rpc(fn,args={}){
  let res;
  try{res=await fetch(`${SB_URL}/rest/v1/rpc/${fn}`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify(args)})}
  catch(e){toast("인터넷 연결을 확인해 주세요");throw e}
@@ -184,11 +145,16 @@ async function loadMe(){
  if(JSON.stringify(x.ov)!=JSON.stringify(ov)){setOv(x.ov);return loadMe()}
  if(x.name&&x.name!=n){n=user=x.name;if(mem.get())mem.set({t:token,n})}   // 관리자가 이름을 고친 경우
  cache={[n]:x.reads};msgs={};seen={};if(x.msg){msgs[n]=x.msg;if(x.seen)seen[n]=x.msg}
- S={count:x.count,rank:x.rank,must:x.must};
+ S={count:x.count,rank:x.rank,must:x.must,total:x.total};
+ if(groupOf(n)!=x.grp){roster=roster.filter(r=>r[1]!=n);roster.push([x.grp,n])}
 }
+let bk=null;
+const bkOld=()=>bk&&(!bk.last||(Date.parse(now)-Date.parse(bk.last))/864e5>2);
+const bkBox=()=>sec("자동 백업",!bk?"<p>아직 연결하지 않았습니다.</p>":`<p>구글 드라이브: <b>${bk.last?label(bk.last):"아직 없음"}</b>${bk.last?` (읽은 기록 ${(bk.reads||0).toLocaleString()}개)`:""}</p><p>서버 안 사본: <b>${bk.snap?label(bk.snap):"아직 없음"}</b></p>${bkOld()?'<p style="color:var(--mark)"><b>이틀 넘게 백업되지 않았습니다. 구글 계정의 메일을 확인해 주세요.</b></p>':""}`);
 async function loadAdmin(){
  const x=await call("admin_all");
  roster=x.roster;cache=x.reads;visits=x.visits;msgs=x.msgs;J=x.joined||{};if(x.tpl)tpl=x.tpl;setOv(x.ov);
+ try{bk=await rpc("admin_backup",{p_token:token})}catch(e){bk=null}   // 자동 백업을 아직 붙이지 않았으면 null
 }
 async function act(fn,args,msg){await call(fn,args);await loadAdmin();if(msg)toast(msg);admin()}
 async function start(){
@@ -238,8 +204,8 @@ function bookBox(){
 }
 function stats(){
  const d=ref(),c=readers(d),k=rank(d),me=groupOf(user),s=sum(user),mine=k.find(x=>x.g==me);
- return sec(`우리 성도 ${roster.length}명 중 <em>${c}명</em>이 읽었어요`,`<p class="sub">${label(d)} ${plan[d]}</p><i class="bb"><u style="width:${pct(c,roster.length)}%"></u></i>`)
- +sec(`${+d.slice(5,7)}월 순별 읽기 TOP 3`,k.slice(0,3).map((x,i)=>bar(`${i+1}위 ${esc(x.g)}`,x.p,x.p+"%",x.g==me?"me":"")).join("")+(mine&&k.indexOf(mine)>2?bar(`우리 순 (${esc(me)})`,mine.p,mine.p+"%","me"):"")+`<p class="sub">이번 달 오늘까지의 말씀을 읽은 비율입니다.</p>`)
+ return sec(`우리 성도 ${S.total}명 중 <em>${c}명</em>이 읽었어요`,`<p class="sub">${label(d)} ${plan[d]}</p><i class="bb"><u style="width:${pct(c,S.total)}%"></u></i>`)
+ +sec(`${+d.slice(5,7)}월 순·부서별 읽기 TOP 3`,k.slice(0,3).map((x,i)=>bar(`${i+1}위 ${esc(x.g)}`,x.p,x.p+"%",x.g==me?"me":"")).join("")+(mine&&k.indexOf(mine)>2?bar(`우리 ${me.endsWith("부")?"부서":"순"} (${esc(me)})`,mine.p,mine.p+"%","me"):"")+`<p class="sub">이번 달 오늘까지의 말씀을 읽은 비율입니다.</p>`)
  +sec("나의 성경 1독",`<p>전체 ${ch.length}장 중 <b>${s.all}장</b> (${pct(s.all,ch.length)}%)</p><i class="bb"><u style="width:${pct(s.all,ch.length)}%"></u></i>`)
  +`<div class="g3"><button data-a="big">글씨 크기</button><button data-a="pwf">비밀번호</button><button data-a="out">나가기</button></div>`;
 }
@@ -286,7 +252,7 @@ const MENU={sermon:[ART.sermon,"설교 듣기","설교"],bible:[ART.bible,"성�
 let cd={},arc=null;                              // cd: 켜진 메뉴별로 자료가 있는 날짜
 let ck="sermon",cm="",cl={menus:{},items:[]},ce=null;   // 관리자: 고른 메뉴, 달, 목록, 고치는 자료
 async function loadMenu(){cd=await call("menu_info")||{}}
-const media=p=>BLOB[p]||"";
+const media=p=>`${SB_URL}/storage/v1/object/public/media/${p}`;
 function linkBox(u){
  if(!u)return'<p class="none">등록된 링크가 없습니다</p>';
  const y=u.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|live\/|shorts\/|embed\/))([\w-]{11})/);
@@ -357,13 +323,11 @@ async function loadC(){
  cm=cm||now.slice(0,7);cl=await call("admin_contents",{p_kind:ck,p_month:cm});
  for(const p of cl.trash||[])try{await delFile(p);await call("admin_file_gone",{p_path:p})}catch(e){}
 }
-async function putFile(path,file,on){BLOB[path]=URL.createObjectURL(file);on(100)}
-function putFile0(path,file,on){return new Promise((ok,no)=>{
+function putFile(path,file,on){return new Promise((ok,no)=>{
  const x=new XMLHttpRequest();x.open("POST",`${SB_URL}/storage/v1/object/media/${path}`);
  x.setRequestHeader("apikey",SB_KEY);x.setRequestHeader("Authorization","Bearer "+SB_KEY);x.setRequestHeader("Content-Type",file.type||"application/octet-stream");x.setRequestHeader("Cache-Control","max-age=31536000");
  x.upload.onprogress=e=>on(Math.round(e.loaded/e.total*100));x.onload=()=>x.status<300?ok():no(new Error(x.responseText));x.onerror=no;x.send(file)})}
-async function delFile(path){return}
-async function delFile0(path){const r=await fetch(`${SB_URL}/storage/v1/object/media/${path}`,{method:"DELETE",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});if(!r.ok&&r.status!=404)throw new Error(await r.text())}
+async function delFile(path){const r=await fetch(`${SB_URL}/storage/v1/object/media/${path}`,{method:"DELETE",headers:{apikey:SB_KEY,Authorization:"Bearer "+SB_KEY}});if(!r.ok&&r.status!=404)throw new Error(await r.text())}
 function upTab(){
  const q=ck=="qt",e=ce||{},M=MENU[ck],[y,m]=cm.split("-");
  return sec("메뉴 사용 여부",Object.keys(MENU).map(k=>`<label class="sw1"><span>${MENU[k][0]} ${MENU[k][1]}</span><input type="checkbox" data-menu="${k}" ${cl.menus[k]?"checked":""}></label>`).join("")+'<p class="sub">체크하면 성도 화면에 메뉴가 생기고, 풀면 사라집니다. 올린 자료는 지워지지 않습니다.</p>')
@@ -400,7 +364,7 @@ function admin(){
   const d=ref(),c=readers(d),a=away(),v=Object.keys(visits).filter(n=>visits[n].includes(now)).length;
   h+=`<section><p class="sub">${label(d)} ${plan[d]}</p><div class="kp"><div><b>${c}명</b><span>읽음 (${roster.length}명 중)</span></div><div><b>${v}명</b><span>오늘 접속</span></div><div><b>${a.length}명</b><span>5일 이상 안 읽음</span></div></div></section>`
   +sec("최근 통독일 5일",days.filter(x=>x<=d).slice(-5).map(x=>{const n=readers(x);return bar(`${label(x)} ${plan[x]}`,pct(n,joinedBy(x)),n+"명")}).join(""))
-  +sec(`${+d.slice(5,7)}월 순별 순위 (전체)`,rank(d).map((x,i)=>bar(`${i+1}위 ${esc(x.g)} (${x.n}명)`,x.p,x.p+"%")).join(""))
+  +sec(`${+d.slice(5,7)}월 순·부서별 순위 (전체)`,rank(d).map((x,i)=>bar(`${i+1}위 ${esc(x.g)} (${x.n}명)`,x.p,x.p+"%")).join(""))
   +sec(`5일 이상 안 읽은 분 ${a.length}명`,a.length?`<textarea id="tpl" rows="3" aria-label="편지 내용">${esc(tpl)}</textarea><button data-a="send" data-d="*">모두에게 편지 보내기</button>${a.map(n=>`<button class="ln" data-a="send" data-d="${esc(n)}"><span>${esc(n)} <small>${esc(groupOf(n))}</small></span><small>${msgs[n]?"보냄":"편지 보내기"}</small></button>`).join("")}`:'<p class="sub">없습니다.</p>');
  }
  if(tab=="mem"){
@@ -409,7 +373,7 @@ function admin(){
    return`<details ${q||sel&&groupOf(sel)==g?"open":""}><summary>${esc(g)} (${a.length}명)</summary>${a.map(([,n])=>{const s=sum(n);return`<button class="ln" data-a="sel" data-d="${esc(n)}"><span>${esc(n)}</span><small>${s.got}/${s.due}일 · 총 ${s.all}장</small></button>${sel==n?detail(n,s):""}`}).join("")}</details>`}).join("")}<p class="sub">이름을 누르면 읽은 기록과 삭제 버튼이 나옵니다.</p></section>`
   +sec("비밀번호 초기화",`<div class="g2"><select id="rg" aria-label="순">${opt(rg)}</select><select id="rn" aria-label="이름">${roster.filter(r=>r[0]==rg).map(r=>`<option>${esc(r[1])}</option>`).join("")}</select></div><button data-a="rst">비밀번호를 0000으로 초기화</button>`)
   +sec("성도 추가",`<div class="g2"><select id="ag" aria-label="추가할 순">${opt(ag)}</select><input id="an" placeholder="새 성도 이름" aria-label="새 성도 이름"></div><label class="sub" style="display:block;margin-top:8px">편입일 (이날부터 진도를 계산합니다)<input type="date" id="aj" min="${START}" value="${now>START?now:START}" style="display:block;width:100%;min-height:52px;color:var(--ink)"></label><button data-a="add">추가하기</button><p class="sub">추가하면 로그인 화면과 통계에 바로 나옵니다. 처음 비밀번호는 0000입니다.</p>`)
-  +sec("명단 한꺼번에 바꾸기",`<p class="sub">한 줄에 ‘순 이름’ 한 명씩. 저장하면 명단 전체가 바뀝니다.</p><textarea id="ros" rows="8" aria-label="명단">${esc(roster.map(r=>r.join("\t")).join("\n"))}</textarea><button data-a="ros">명단 저장</button>`);
+  +sec("명단 한꺼번에 바꾸기",`<p class="sub">한 줄에 ‘순(부서) 이름’ 한 명씩. 저장하면 명단 전체가 바뀝니다.</p><textarea id="ros" rows="8" aria-label="명단">${esc(roster.map(r=>r.join("\t")).join("\n"))}</textarea><button data-a="ros">명단 저장</button>`);
  }
  if(tab=="plan"){
   const bk=[...new Set(PAGES.map(p=>p.n))],m=(plan[day]&&!sp.has(day)?plan[day]:plan[days.filter(d=>d<day&&!sp.has(d)).pop()]||ch[0]).match(/(\D+) (\d+)장/),nx=days.filter(d=>d>=day).slice(0,10),cg=Object.keys(ov).sort();
@@ -421,6 +385,7 @@ function admin(){
  if(tab=="up")h+=upTab();
  if(tab=="data")h+=sec("엑셀 파일 받기",`<p>모든 기록을 엑셀 파일 하나로 받습니다. 필터와 피벗으로 자유롭게 가공할 수 있습니다.</p><button class="rd" data-a="xl">엑셀 내려받기</button><p>${say}</p>`)
   +sec("들어 있는 시트",sheets().map(s=>`<p><b>${s.name}</b> <small>${(s.rows.length-1).toLocaleString()}줄</small><br><span class="sub">${s.rows[0].slice(0,9).map(x=>typeof x=="object"?label(x.d):x).join(", ")}${s.rows[0].length>9?" …":""}</span></p>`).join("")+'<p class="sub">비밀번호는 넣지 않습니다.</p>');
+ if(tab=="data"||tab=="now"&&bkOld())h+=bkBox();
  if(tab=="data")h+=sec("관리자 비밀번호 바꾸기",`<input id="ap" type="password" placeholder="새 비밀번호 8자 이상" aria-label="새 관리자 비밀번호"><button data-a="apw">바꾸기</button>`);
  $("view").innerHTML=h+`<button data-a="out">나가기</button>`;$("pop").innerHTML="";
 }
@@ -473,7 +438,8 @@ async function download(){
 const hash=async t=>Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(t)))).join("-");
 function gate(){
  const b=(a,v,t)=>`<button data-a="${a}" data-d="${esc(v)}" style="font-size:24px">${esc(t)}</button>`,two=x=>`<div class="g2">${x}</div>`;let h;
- if(!lg)h="<h2>나의 순을 눌러 주세요</h2>"+two(groups().map(g=>b("g",g,g)).join(""))+`<p class="sub">처음 비밀번호는 0000</p><button data-a="g" data-d="*">관리자</button>`;
+ if(!lg)h="<h2>나의 순이나 부서를 눌러 주세요</h2>"+two(groups().map(g=>b("g",g,g)).join(""))+`<p class="sub">처음 비밀번호는 0000</p><button data-a="g" data-d="*">관리자</button>`;
+ else if(!nm&&kid(lg))h=`<h2>${esc(lg)}, 이름을 써 주세요</h2><input id="nin" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="20" aria-label="이름" placeholder="예: 홍길동" style="font-size:24px"><button data-a="nin">다음</button><p>${say}</p>${b("bk","","‹ 뒤로")}`;
  else if(!nm)h="<h2>이름을 눌러 주세요</h2>"+two(roster.filter(r=>r[0]==lg).map(r=>r[1]).sort((x,y)=>x.localeCompare(y,"ko")).map(n=>b("n",n,n)).join(""))+b("bk","","‹ 뒤로");
  else if(lg=="*")h=`<h2>관리자 비밀번호</h2><input id="apw" type="password" autocomplete="current-password" aria-label="관리자 비밀번호"><button data-a="alog">들어가기</button><p>${say}</p>${b("bk","","‹ 뒤로")}`;
  else h=`<h2>${chg?chg.first?"한 번 더 눌러 주세요":"새 비밀번호 숫자 4개를 정해 주세요":esc(nm)+"님, 비밀번호"}</h2>${chg&&!chg.first?'<p class="sub">처음 한 번만 하시면 됩니다. 기억하기 쉬운 숫자로 정해 주세요.</p>':""}<h1>${"●".repeat(pw.length)+"○".repeat(4-pw.length)}</h1><p>${say}</p><div class="g3">${[1,2,3,4,5,6,7,8,9].map(i=>b("k",i,i)).join("")}${b("bk","","뒤로")}${b("k",0,0)}${b("bs","","지움")}</div>${chg?"":`<button class="kp1" data-a="keep" role="checkbox" aria-checked="${keep}"><i>${keep?"✓":""}</i><span>다음부터 자동 로그인<small>여럿이 쓰는 휴대폰이면 꺼 주세요</small></span></button>`}`;
@@ -501,7 +467,7 @@ async function login(secret){
  const n=nm,adm=lg=="*";
  try{
   const x=adm?await rpc("admin_login",{p_pw:secret}):await rpc("login",{p_name:n,p_pin:pw,p_keep:keep});
-  if(x.error){say=x.error=="locked"?"여러 번 틀려 잠겼습니다. 잠시 뒤 다시 해 주세요.":"비밀번호가 맞지 않습니다.";pw="";return gate()}
+  if(x.error){say=x.error=="locked"?"여러 번 틀려 잠겼습니다. 잠시 뒤 다시 해 주세요.":kid(lg)?"이름이나 비밀번호가 맞지 않습니다.":"비밀번호가 맞지 않습니다.";pw="";return gate()}
   token=x.token;user=n;now=nowDate();
   if(adm)await loadAdmin();else await Promise.all([loadMe(),loadMenu()]);
   if(!adm&&keep)mem.set({t:token,n:user});
@@ -510,11 +476,11 @@ async function login(secret){
  finally{logging=false}
 }
 const A={
- g:d=>{if(d=="*"){lg="*";nm="관리자"}else lg=d;say="";gate()},n:d=>{nm=d;say="";gate()},
+ g:d=>{if(d=="*"){lg="*";nm="관리자"}else lg=d;say="";gate()},n:d=>{nm=d;say="";gate()},nin:()=>{const v=$("nin").value.normalize("NFC").replace(/\s+/g,"");if(!v){say="이름을 써 주세요.";return gate()}nm=v;say="";gate()},
  keep:()=>{keep=!keep;gate()},
  bk:()=>{if(chg)return A.out();if(nm&&lg!="*")nm=null;else lg=nm=null;pw=say="";gate()},bs:()=>{pw=pw.slice(0,-1);gate()},
  k:d=>{if(pw.length<4)pw+=d;gate();if(pw.length==4)chg?newPin():login()},
- out:()=>{if(false)fetch(`${SB_URL}/rest/v1/rpc/logout`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})}).catch(()=>{});closeReader();last.set("");mem.set(null);token=user=lg=nm=pop=arc=ce=chg=null;cd={};cm="";cache={};visits={};msgs={};pw=say="";document.body.classList.remove("big");$("pop").innerHTML=$("view").innerHTML="";$("app").hidden=true;$("gate").hidden=false;gate()},
+ out:()=>{if(token)fetch(`${SB_URL}/rest/v1/rpc/logout`,{method:"POST",headers:{apikey:SB_KEY,"Content-Type":"application/json"},body:JSON.stringify({p_token:token})}).catch(()=>{});closeReader();last.set("");mem.set(null);token=user=lg=nm=pop=arc=ce=chg=null;cd={};cm="";cache={};visits={};msgs={};pw=say="";document.body.classList.remove("big");$("pop").innerHTML=$("view").innerHTML="";$("app").hidden=true;$("gate").hidden=false;gate()},
  day:d=>openDay(d),mon:()=>{pop={t:"mon"};soft()},books:()=>{pop={t:"books"};soft()},letter:()=>{pop={t:"letter"};soft()},pwf:()=>{say="";pop={t:"pw"};soft()},x:()=>{pop=null;$("pop").innerHTML=""},
  seen:async()=>{await call("see_letter");seen[user]=msgs[user];pop=null;soft()},
  alog:()=>login($("apw").value),retry:()=>start(),
@@ -543,13 +509,12 @@ const A={
 /* 앞 날짜를 바꾸면 그 뒤에 따로 정해 둔 본문은 지워서 끝까지 이어지게 한다 (특별 본문 날은 유지) */
 const after=()=>{for(const d in ov)if(d>day&&typeof ov[d]=="number")delete ov[d]};
 const re=async()=>{build();const n=await call("admin_set_ov",{p_ov:ov,p_dates:Object.fromEntries(days.map(d=>[key(d),d]))});await loadAdmin();toast("진도를 바꿨습니다"+(n?`. 올려 둔 자료 ${n}개도 함께 옮겼습니다`:""));admin()};
-document.addEventListener("keydown",e=>{if(e.key=="Enter"&&e.target.id=="apw")A.alog()});
+document.addEventListener("keydown",e=>{if(e.key!="Enter"||e.isComposing)return;if(e.target.id=="apw")A.alog();if(e.target.id=="nin")A.nin()});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-a]");if(b)A[b.dataset.a](b.dataset.d)});
 document.addEventListener("keydown",e=>{if(e.key=="Escape"){if(closeReader())return;if(pop)A.x()}if(e.target.id=="sw"&&(e.key=="ArrowRight"||e.key=="ArrowLeft")){e.preventDefault();goPage(page+(e.key=="ArrowRight"?1:-1),true)}});
 document.addEventListener("change",async e=>{const mk=e.target.dataset.menu;if(mk){const v=e.target.checked;try{await call("admin_menu",{p_kind:mk,p_on:v});cl.menus[mk]=v;toast(MENU[mk][1]+(v?" 메뉴를 켰습니다":" 메뉴를 껐습니다"))}catch(x){e.target.checked=!v}return}if(e.target.id=="day"&&e.target.value){day=e.target.value;admin()}if(e.target.id=="rg"){rg=e.target.value;admin()}if(e.target.id=="q"){q=e.target.value.trim();admin()}});
 addEventListener("resize",()=>{if($("sw"))goPage(page)});
 document.addEventListener("visibilitychange",async()=>{if(document.hidden||!user)return;now=nowDate();try{if(user=="관리자")return;await Promise.all([loadMe(),loadMenu()]);soft();syncDay()}catch(e){}});
-$("ver").textContent="버전 7 · "+(YT?"본문과 영상이 앱 안에서 열립니다":"지금 여신 곳은 시험용이라 본문과 영상이 새 창으로 열립니다. 깃허브 주소에서 확인해 주세요.");
 start();
 </script>
 </body>
